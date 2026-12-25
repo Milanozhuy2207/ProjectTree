@@ -1,6 +1,7 @@
 (function () {
   const LANG_KEY = "roadmap_tree_lang_v1";
   const FB_KEY = "roadmap_tree_feedback_v1";
+  const API_URL = "/api/feedback";
 
   const params = new URLSearchParams(window.location.search);
   const urlLang = params.get("lang");
@@ -35,9 +36,11 @@
   const fbCount = document.getElementById("fb-count");
   const cornerFbCount = document.getElementById("corner-fb-count");
   const starButtons = document.querySelectorAll("#star-row .star");
+  const submitBtn = fbForm.querySelector('button[type="submit"]');
 
   let selectedRating = 5;
   let currentDetailTopic = "";
+  let cachedFeedbacks = loadLocalFeedbacks();
 
   function t() {
     return window.UI_TEXT[currentLang];
@@ -181,14 +184,15 @@
       fbTopic.value = t().rootTitle;
     }
     fbModal.hidden = false;
+    syncFeedbacksFromServer();
   }
 
   function closeFeedbackModal() {
     fbModal.hidden = true;
   }
 
-  // Feedback storage
-  function loadFeedbacks() {
+  // Feedback storage (Cloud Vercel Blob via /api/feedback, with localStorage fallback)
+  function loadLocalFeedbacks() {
     try {
       const raw = localStorage.getItem(FB_KEY);
       if (raw) return JSON.parse(raw);
@@ -196,8 +200,27 @@
     return [];
   }
 
-  function saveFeedbacks(items) {
-    localStorage.setItem(FB_KEY, JSON.stringify(items));
+  function saveLocalFeedbacks(items) {
+    try {
+      localStorage.setItem(FB_KEY, JSON.stringify(items));
+    } catch (_) {}
+  }
+
+  async function syncFeedbacksFromServer() {
+    try {
+      const res = await fetch(API_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) return;
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        cachedFeedbacks = data.items;
+        saveLocalFeedbacks(cachedFeedbacks);
+        renderFeedbacks();
+      }
+    } catch (_) {
+      // Offline or local static preview: keep localStorage cache
+    }
   }
 
   function updateStars(val) {
@@ -208,7 +231,7 @@
   }
 
   function renderFeedbacks() {
-    const items = loadFeedbacks();
+    const items = cachedFeedbacks;
     fbCount.textContent = String(items.length);
     cornerFbCount.textContent = String(items.length);
 
@@ -263,22 +286,47 @@
     btn.addEventListener("click", () => updateStars(Number(btn.dataset.val)));
   });
 
-  fbForm.addEventListener("submit", (e) => {
+  fbForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const parent = fbParent.value.trim();
     const message = fbMsg.value.trim();
+    const topic = fbTopic.value.trim();
     if (!parent || !message) return;
 
-    const items = loadFeedbacks();
-    items.unshift({
-      id: Date.now(),
-      parent,
-      topic: fbTopic.value.trim(),
-      rating: selectedRating,
-      message,
-      createdAt: new Date().toISOString()
-    });
-    saveFeedbacks(items);
+    const payload = { parent, topic, rating: selectedRating, message };
+    submitBtn.disabled = true;
+
+    let savedItem = null;
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = await res.json();
+        savedItem = data.item;
+      }
+    } catch (_) {
+      // Fall back to local storage when running locally without Vercel Functions
+    } finally {
+      submitBtn.disabled = false;
+    }
+
+    if (!savedItem) {
+      savedItem = {
+        id: Date.now(),
+        parent,
+        topic,
+        rating: selectedRating,
+        message,
+        createdAt: new Date().toISOString(),
+      };
+    }
+
+    cachedFeedbacks = [savedItem, ...cachedFeedbacks];
+    saveLocalFeedbacks(cachedFeedbacks);
     renderFeedbacks();
 
     fbForm.reset();
@@ -290,7 +338,7 @@
   });
 
   document.getElementById("btn-export-csv").addEventListener("click", () => {
-    const items = loadFeedbacks();
+    const items = cachedFeedbacks;
     const header =
       currentLang === "en"
         ? ["Timestamp", "Parent", "Topic", "Rating", "Feedback"]
@@ -321,4 +369,5 @@
   }
 
   applyLanguage(currentLang);
+  syncFeedbacksFromServer();
 })();
