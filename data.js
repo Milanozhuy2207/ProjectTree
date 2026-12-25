@@ -2,7 +2,7 @@ window.UI_TEXT = {
   vi: {
     docTitle: "Sơ đồ Lộ trình 84 Buổi (v2.0): Fullstack Web & AI Engineer",
     rootTitle: "Fullstack Web & AI Engineer",
-    rootSubtitle: "Lộ trình 1-1 (84 buổi) • Git/GitHub từ Buổi 1 • PostgreSQL + pgvector • Test & Deploy sớm",
+    rootSubtitle: "Lộ trình 1-1 (84 buổi) • Git/GitHub từ GĐ 1 • PostgreSQL + pgvector • Test & Deploy sớm",
     paceLabel: "Kế hoạch thời gian:",
     paceOptions: {
       2: "2 buổi/tuần",
@@ -38,7 +38,7 @@ window.UI_TEXT = {
   en: {
     docTitle: "84-Session Roadmap Tree (v2.0): Fullstack Web & AI Engineer",
     rootTitle: "Fullstack Web & AI Engineer",
-    rootSubtitle: "1-on-1 Roadmap (84 Sessions) • Git/GitHub from S1 • PostgreSQL + pgvector • Early Test & Deploy",
+    rootSubtitle: "1-on-1 Roadmap (84 Sessions) • Early Git/GitHub • PostgreSQL + pgvector • Early Test & Deploy",
     paceLabel: "Time Plan:",
     paceOptions: {
       2: "2/wk",
@@ -87,31 +87,31 @@ window.ROADMAP_TREE = {
           span: "Buổi 1 – 14",
           items: [
             {
-              label: "Git, GitHub & Python Cốt lõi",
-              detail: "(Git/GitHub từ Buổi 1, Biến, If/Else, Vòng lặp, Dict/JSON)",
+              label: "Python Cốt lõi & Git/GitHub",
+              detail: "(Biến, If/Else, Git/GitHub từ Buổi 2, Vòng lặp, Dict/JSON, Test sớm)",
               sessions: [
                 {
                   num: "Buổi 1",
-                  title: "Môi trường, Git/GitHub & Biến",
-                  lesson: "Cài đặt VS Code, Python venv, khởi tạo kho Git & GitHub (.gitignore, commit, push đầu tiên). Làm quen biến, kiểu nguyên thủy (int, float, str, bool) và nhập/xuất.",
-                  homework: "Tạo script nhập thông tin hồ sơ dự án, kiểm tra kiểu dữ liệu và đẩy 2 commit rõ ràng lên GitHub."
+                  title: "Làm quen Python, Biến & Nhập/Xuất",
+                  lesson: "Thiết lập nhanh VS Code & Python (chưa cài Git/venv để buổi đầu thật nhẹ nhàng). Viết chương trình Python đầu tiên với biến, kiểu dữ liệu cơ bản (int, float, str, bool) và print/input.",
+                  homework: "Viết script tương tác nhỏ nhập thông tin hồ sơ dự án và in ra màn hình gọn đẹp."
                 },
                 {
                   num: "Buổi 2",
-                  title: "Cấu trúc Rẽ nhánh & Luật kiểm tra",
-                  lesson: "Toán tử logic và câu lệnh điều kiện if / elif / else. Xây dựng bộ quy tắc kiểm tra dữ liệu đầu vào cho dự án chính.",
-                  homework: "Bổ sung 5 luật kiểm tra dữ liệu biên (giá âm, chuỗi rỗng, định dạng email) và commit lên repo."
+                  title: "Rẽ nhánh (if/else) & Git/GitHub đầu tiên",
+                  lesson: "Toán tử logic, câu lệnh if / elif / else kiểm tra dữ liệu đầu vào; sau đó tạo kho GitHub đầu tiên và đẩy code Buổi 1–2 lên (git init, add, commit, push).",
+                  homework: "Bổ sung 5 luật kiểm tra dữ liệu biên (số âm, chuỗi rỗng...) và push commit lên GitHub."
                 },
                 {
                   num: "Buổi 3",
                   title: "Vòng lặp, Tối ưu & Git Branch",
-                  lesson: "Vòng lặp for, while, break, continue, List Comprehension chuẩn Python và cách tách nhánh tính năng (git branch / merge).",
-                  homework: "Tạo nhánh mới, viết menu dòng lệnh chạy lặp liên tục kèm lọc danh sách bằng List Comprehension rồi merge vào main."
+                  lesson: "Vòng lặp for, while, break, continue, List Comprehension chuẩn Python và tách nhánh tính năng cơ bản (git branch / merge).",
+                  homework: "Tạo nhánh mới, viết menu dòng lệnh chạy lặp liên tục kèm lọc danh sách rồi merge vào main."
                 },
                 {
                   num: "Buổi 4",
-                  title: "List, Tuple & Bài Test đầu tiên",
-                  lesson: "Thao tác thêm, sửa, xóa, sắp xếp, slicing với List/Tuple. Viết những bài kiểm thử tự động đầu tiên bằng assert / pytest.",
+                  title: "List, Tuple, venv & Bài Test đầu tiên",
+                  lesson: "Thao tác thêm, sửa, xóa, sắp xếp, slicing với List/Tuple. Tạo môi trường ảo (venv + .gitignore) để cài pytest và viết những bài test tự động đầu tiên.",
                   homework: "Hoàn thiện bộ lọc & sắp xếp dữ liệu dự án kèm ít nhất 5 test case pytest chạy xanh."
                 },
                 {
@@ -812,20 +812,20 @@ window.ROADMAP_TREE = {
           span: "Sessions 1 – 14",
           items: [
             {
-              label: "Git, GitHub & Core Python",
-              detail: "(Git/GitHub from S1, Variables, Loops, Dict/JSON, First Tests)",
+              label: "Core Python & Early Git",
+              detail: "(Variables, If/Else, Git/GitHub from S2, Loops, Dict/JSON, First Tests)",
               sessions: [
                 {
                   num: "Session 1",
-                  title: "Environment, Git/GitHub & Variables",
-                  lesson: "Set up VS Code, Python venv, and Git/GitHub (.gitignore, first commit & push). Learn variables, primitive types (int, float, str, bool), and basic I/O.",
-                  homework: "Build a short script collecting project profile fields, verify data types, and push 2 clean commits to GitHub."
+                  title: "Python Kickoff, Variables & I/O",
+                  lesson: "Quick VS Code & Python setup (keeping Day 1 light and fun without Git/venv overhead). Write the first working Python program using variables, primitive types (int, float, str, bool), and print/input.",
+                  homework: "Build a short interactive Python script collecting project profile details and printing a clean summary."
                 },
                 {
                   num: "Session 2",
-                  title: "Conditionals & Input Validation",
-                  lesson: "Logical operators and if / elif / else branching. Build core input validation rules for the project.",
-                  homework: "Add 5 edge-case validation rules (negative numbers, empty text, format checks) and commit to GitHub."
+                  title: "Conditionals & First Git/GitHub Push",
+                  lesson: "Logical operators and if / elif / else validation rules, then initialize the project's GitHub repository and push Sessions 1–2 code (git init, add, commit, push).",
+                  homework: "Add 5 edge-case validation rules (negative numbers, empty text, format checks) and push to GitHub."
                 },
                 {
                   num: "Session 3",
@@ -835,8 +835,8 @@ window.ROADMAP_TREE = {
                 },
                 {
                   num: "Session 4",
-                  title: "Lists, Tuples & First Unit Tests",
-                  lesson: "Adding, editing, deleting, sorting, and slicing Lists/Tuples. Write the first small automated tests using assert / pytest.",
+                  title: "Lists, Tuples, venv & First Tests",
+                  lesson: "Adding, editing, deleting, sorting, and slicing Lists/Tuples. Introduce virtual environments (venv + .gitignore) right when installing pytest to write the first automated tests.",
                   homework: "Implement list sorting/filtering for project records plus at least 5 passing pytest unit tests."
                 },
                 {
