@@ -59,13 +59,13 @@
 
   <!-- Session Detail Modal (when clicking any item in the tree) -->
   <div class="modal-backdrop" id="detail-modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-card modal-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
       <button type="button" class="modal-close" id="close-detail-modal" aria-label="Close">×</button>
       <span class="modal-pill" id="detail-pillar"></span>
       <h2 id="detail-title"></h2>
       <p class="modal-sub" id="detail-sub"></p>
-      <h3 class="modal-section-label" data-i18n="detailSessionsTitle">Chi tiết các buổi học trong mục này</h3>
-      <ul class="session-list" id="detail-sessions"></ul>
+      <h3 class="modal-section-label" data-i18n="detailSessionsTitle">Chi tiết từng buổi học &amp; Bài tập gửi sau buổi</h3>
+      <div class="session-cards" id="detail-sessions"></div>
       <div class="modal-footer">
         <button type="button" class="btn-modal-primary" id="detail-to-feedback" data-i18n="detailFeedbackCta">Góp ý về mục này</button>
       </div>
@@ -82,8 +82,8 @@
       <div class="fb-grid">
         <form id="feedback-form" class="fb-form">
           <div class="form-group">
-            <label for="fb-parent" data-i18n="lblParent">Tên Phụ huynh *</label>
-            <input type="text" id="fb-parent" required />
+            <label for="fb-parent" data-i18n="lblParent">Người gửi (không bắt buộc)</label>
+            <input type="text" id="fb-parent" />
           </div>
           <div class="form-group">
             <label for="fb-topic" data-i18n="lblTopic">Mục muốn góp ý</label>

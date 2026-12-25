@@ -54,16 +54,16 @@ export async function POST(request) {
   const startedAt = performance.now();
   try {
     const body = await request.json();
-    const parent = String(body?.parent ?? '').trim().slice(0, 120);
+    const parent = (String(body?.parent ?? '').trim() || 'Parent').slice(0, 120);
     const topic = String(body?.topic ?? '').trim().slice(0, 200);
     const message = String(body?.message ?? '').trim().slice(0, 2000);
     const rawRating = Number(body?.rating);
     const rating = Number.isFinite(rawRating) ? Math.min(5, Math.max(1, Math.round(rawRating))) : 5;
 
-    if (!parent || !message) {
+    if (!message) {
       metric('feedback.submitted', 1, { outcome: 'invalid' });
       return Response.json(
-        { error: 'Parent name and message are required' },
+        { error: 'Feedback message is required' },
         { status: 400 }
       );
     }

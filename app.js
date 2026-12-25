@@ -163,12 +163,29 @@
   }
 
   function openDetailModal(pillar, sub, item) {
+    const dict = t();
     currentDetailTopic = `${pillar.title} → ${sub.title} → ${item.label}`;
     detailPillar.textContent = `${pillar.title} (${pillar.span}) • ${sub.title}`;
     detailTitle.textContent = item.label;
     detailSub.textContent = item.detail;
     detailSessions.innerHTML = item.sessions
-      .map((s) => `<li>${escapeHtml(s)}</li>`)
+      .map(
+        (s) => `
+        <article class="session-card">
+          <div class="session-card-head">
+            <span class="session-badge">${escapeHtml(s.num)}</span>
+            <h4 class="session-card-title">${escapeHtml(s.title)}</h4>
+          </div>
+          <div class="session-block session-lesson">
+            <span class="session-block-label">📘 ${escapeHtml(dict.lessonLabel)}:</span>
+            <span>${escapeHtml(s.lesson)}</span>
+          </div>
+          <div class="session-block session-homework">
+            <span class="session-block-label">📝 ${escapeHtml(dict.homeworkLabel)}:</span>
+            <span>${escapeHtml(s.homework)}</span>
+          </div>
+        </article>`
+      )
       .join("");
     detailModal.hidden = false;
   }
@@ -288,10 +305,10 @@
 
   fbForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const parent = fbParent.value.trim();
+    const parent = fbParent.value.trim() || t().defaultParentName;
     const message = fbMsg.value.trim();
     const topic = fbTopic.value.trim();
-    if (!parent || !message) return;
+    if (!message) return;
 
     const payload = { parent, topic, rating: selectedRating, message };
     submitBtn.disabled = true;
