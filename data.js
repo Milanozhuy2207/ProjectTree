@@ -280,38 +280,38 @@ window.ROADMAP_TREE = {
           span: "Buổi 21–27 & 34–40",
           items: [
             {
-              label: "HTML, JS (5 buổi) & Deploy sớm",
-              detail: "(HTML5/Tailwind, Deploy sớm, ES6+, Mảng, DOM, Async/Fetch)",
+              label: "JavaScript (5 buổi) & Deploy sớm",
+              detail: "(Bỏ qua HTML/CSS cơ bản → ES6+, Mảng, DOM, Async/Fetch, DevTools)",
               sessions: [
                 {
                   num: "Buổi 21",
-                  title: "Kiến trúc Web, HTML/Tailwind & Deploy sớm",
-                  lesson: "Client-Server, HTTP/HTTPS, REST API, dựng khung giao diện bằng HTML5 + Tailwind CSS và đưa trang web đầu tiên lên mạng (GitHub Pages / Vercel).",
-                  homework: "Hoàn thiện trang giới thiệu dự án chuẩn responsive và gửi link web đang chạy online."
+                  title: "Kiến trúc Web, JS ES6+ & Deploy sớm",
+                  lesson: "Bỏ qua HTML/CSS cơ bản (đã biết). Nắm nhanh HTTP/REST, vào thẳng JavaScript hiện đại (let/const, Arrow Function, Destructuring, Spread/Rest) đối chiếu từ Python và đưa trang JS đầu tiên lên mạng (GitHub Pages / Vercel).",
+                  homework: "Viết script JS ES6+ chạy trực tiếp trên trang đã deploy và gửi link online kèm commit GitHub."
                 },
                 {
                   num: "Buổi 22",
-                  title: "JavaScript Hiện đại (ES6+)",
-                  lesson: "let/const, Arrow Function, Template Literals, Destructuring, Spread/Rest và đối chiếu trực tiếp với tư duy Python đã học.",
-                  homework: "Làm bộ 8 bài tập ngắn chuyển đổi dữ liệu bằng cú pháp ES6+ và push lên GitHub."
+                  title: "Làm chủ Mảng, Object & Test JS",
+                  lesson: "Làm chủ map, filter, find, reduce và biến đổi dữ liệu JSON lồng nhau trong JS; làm quen viết test nhỏ bằng node --test.",
+                  homework: "Viết module JS lọc, tìm kiếm, sắp xếp dữ liệu dự án kèm ít nhất 5 test chạy xanh."
                 },
                 {
                   num: "Buổi 23",
-                  title: "Xử lý Mảng & Dữ liệu trong JS",
-                  lesson: "Làm chủ map, filter, find, reduce để biến đổi danh sách dữ liệu JSON trước khi hiển thị lên giao diện.",
-                  homework: "Viết module xử lý lọc, tìm kiếm và tính tổng danh sách sản phẩm/mục tiêu bằng map/filter/reduce."
+                  title: "Tương tác DOM, Sự kiện & State",
+                  lesson: "Kết nối JavaScript với trình duyệt (DOM): bắt sự kiện click/input/submit, render danh sách động và quản lý trạng thái UI gọn gàng.",
+                  homework: "Thêm thanh tìm kiếm trực tiếp, bộ lọc và thêm/xóa mục ngay trên trang web đang chạy online."
                 },
                 {
                   num: "Buổi 24",
-                  title: "Tương tác DOM & Sự kiện",
-                  lesson: "Kết nối JavaScript với trình duyệt (DOM): bắt sự kiện click/input/submit, thêm-xóa phần tử động và quản lý trạng thái UI.",
-                  homework: "Thêm thanh tìm kiếm trực tiếp và nút lọc tương tác vào trang web đang deploy online."
+                  title: "Bất đồng bộ (Async/Await & Fetch)",
+                  lesson: "Promise, async/await, try/catch và gọi API thật bằng fetch; xử lý đầy đủ trạng thái Loading, Empty và Error.",
+                  homework: "Kết nối trang web với 1 API công khai thật, xử lý lỗi mạng mượt mà và cập nhật bản deploy."
                 },
                 {
                   num: "Buổi 25",
-                  title: "Bất đồng bộ (Async/Await & Fetch)",
-                  lesson: "Promise, async/await và gọi API công khai bằng fetch, xử lý trạng thái chờ tải và lỗi mạng để trang web không bị đơ.",
-                  homework: "Kết nối trang web với 1 API thật, hiển thị trạng thái Loading/Error và cập nhật bản deploy."
+                  title: "ES Modules, Debug DevTools & Hoàn thiện JS",
+                  lesson: "Tổ chức code bằng ES Modules (import/export), thực hành debug chuyên nghiệp bằng Browser DevTools (Network tab, Breakpoints) và hoàn thiện ứng dụng JS thuần trước khi sang TypeScript.",
+                  homework: "Tách gọn code JS thành các module sạch sẽ, kiểm tra luồng API qua tab Network và cập nhật bản live v0.3."
                 }
               ]
             },
@@ -1005,38 +1005,38 @@ window.ROADMAP_TREE = {
           span: "Sessions 21–27 & 34–40",
           items: [
             {
-              label: "HTML, JS (5 S.) & Early Deploy",
-              detail: "(HTML5/Tailwind, Live Early Deploy, ES6+, DOM, Async/Fetch)",
+              label: "JavaScript (5 S.) & Early Deploy",
+              detail: "(Skip basic HTML/CSS → ES6+, Arrays, DOM, Async/Fetch, DevTools)",
               sessions: [
                 {
                   num: "Session 21",
-                  title: "Web Architecture, HTML/Tailwind & First Deploy",
-                  lesson: "Client-Server, HTTP/HTTPS, REST APIs, building a clean page with HTML5 + Tailwind CSS, and putting the first site live online (GitHub Pages / Vercel).",
-                  homework: "Finish a responsive project landing page and share the live deployed URL."
+                  title: "Web Architecture, JS ES6+ & First Deploy",
+                  lesson: "Skip basic HTML/CSS (already known). Cover HTTP/REST fundamentals, jump straight into Modern JavaScript (let/const, Arrow Functions, Destructuring, Spread/Rest) mapped from Python, and deploy the first live JS page online (GitHub Pages / Vercel).",
+                  homework: "Build an interactive ES6+ JS script on the deployed page and share the live URL + GitHub commit."
                 },
                 {
                   num: "Session 22",
-                  title: "Modern JavaScript (ES6+)",
-                  lesson: "let/const, Arrow Functions, Template Literals, Destructuring, Spread/Rest — mapped directly against Python concepts already learned.",
-                  homework: "Complete 8 concise ES6+ data-transformation exercises and push to GitHub."
+                  title: "JS Arrays, Objects & JS Unit Tests",
+                  lesson: "Master map, filter, find, reduce, and nested JSON transformations in JavaScript; write small JS unit tests with node --test.",
+                  homework: "Write a JS data module (filter, search, sort) backed by at least 5 passing JS unit tests."
                 },
                 {
                   num: "Session 23",
-                  title: "JS Array Transformations",
-                  lesson: "Master map, filter, find, and reduce to reshape JSON lists cleanly for the UI.",
-                  homework: "Write a JS module that filters, searches, and aggregates project items using map/filter/reduce."
+                  title: "DOM Manipulation, Events & State",
+                  lesson: "Connect JavaScript to browser elements: click/input/submit events, dynamic list rendering, and clean client-side UI state.",
+                  homework: "Add live search, category filtering, and interactive add/delete to the deployed webpage."
                 },
                 {
                   num: "Session 24",
-                  title: "DOM Manipulation & Events",
-                  lesson: "Connect JavaScript to browser elements: click/input/submit events, dynamic rendering, and clean UI state.",
-                  homework: "Add a live search bar and interactive category filter to the deployed webpage."
+                  title: "Async JS (Promises, async/await, fetch)",
+                  lesson: "Asynchronous programming with Promises, async/await, try/catch, and fetch API calls with Loading, Empty, and Error states.",
+                  homework: "Connect the live page to a real public API with clean Loading & Error recovery states and redeploy."
                 },
                 {
                   num: "Session 25",
-                  title: "Async JS (Promises, async/await, fetch)",
-                  lesson: "Asynchronous programming with Promises, async/await, and fetch API calls with loading and error handling.",
-                  homework: "Fetch live data from a public API, render Loading/Error states, and update the live deployed site."
+                  title: "ES Modules, DevTools Debugging & JS Polish",
+                  lesson: "Organize code cleanly with ES Modules (import/export), debug with Browser DevTools (Network tab, Breakpoints), and polish a solid vanilla JS mini-app before TypeScript.",
+                  homework: "Refactor JS into clean ES Modules, inspect requests in the Network tab, and ship v0.3 live."
                 }
               ]
             },
