@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ đồ Lộ trình 84 Buổi: Fullstack Web &amp; AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sheet-wrap">
+    <!-- Main Roadmap Tree Canvas -->
+    <main class="tree-canvas" aria-label="Curriculum Roadmap Tree">
+      <!-- Top header row: spacer | Root centered | Dashed corner box -->
+      <div class="top-header">
+        <div class="header-spacer" aria-hidden="true"></div>
+        <header class="root-node">
+          <h1 class="root-title" data-i18n="rootTitle">Fullstack Web &amp; AI Engineer</h1>
+          <p class="root-subtitle" data-i18n="rootSubtitle">Lộ trình 84 buổi (v2.0) • Git/GitHub từ Buổi 1 • PostgreSQL + pgvector • Test &amp; Deploy sớm</p>
+          <div class="time-plan-bar" id="time-plan-bar">
+            <span class="pace-label" data-i18n="paceLabel">Kế hoạch thời gian:</span>
+            <div class="pace-pills" role="group" aria-label="Study pace">
+              <button type="button" class="pace-btn active" data-pace="2">2/wk</button>
+              <button type="button" class="pace-btn" data-pace="3">3/wk</button>
+              <button type="button" class="pace-btn" data-pace="4">4/wk</button>
+            </div>
+            <span class="pace-summary" id="pace-summary"></span>
+          </div>
+        </header>
+        <aside class="corner-box no-print">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="vi">🇻🇳 VI</button>
+            <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+          </div>
+          <p class="corner-hint" data-i18n="cornerNote">Bấm vào từng mục để xem buổi học</p>
+          <div class="corner-actions">
+            <button type="button" id="open-feedback-btn" class="corner-btn primary">
+              💬 <span data-i18n="btnFeedback">Góp ý</span>
+              <span class="badge-count" id="corner-fb-count">0</span>
+            </button>
+            <button type="button" id="print-btn" class="corner-btn" data-i18n="btnPrint">🖨️ PDF</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Root stem down to horizontal split bar -->
+      <div class="root-stem" aria-hidden="true"></div>
+
+      <!-- Level 2: 3 Main Pillars -->
+      <div class="pillars-row" id="pillars-row"></div>
+
+      <footer class="sheet-footer">
+        <span data-i18n="footerLegend">Chặng 1 (Buổi 1–42): Nền tảng &amp; Fullstack Web • Chặng 2 (Buổi 43–84): Chuyên sâu AI Engineer</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Session Detail Modal (when clicking any item in the tree) -->
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button type="button" class="modal-close" id="close-detail-modal" aria-label="Close">×</button>
+      <span class="modal-pill" id="detail-pillar"></span>
+      <h2 id="detail-title"></h2>
+      <p class="modal-sub" id="detail-sub"></p>
+      <h3 class="modal-section-label" data-i18n="detailSessionsTitle">Chi tiết các buổi học trong mục này</h3>
+      <ul class="session-list" id="detail-sessions"></ul>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-primary" id="detail-to-feedback" data-i18n="detailFeedbackCta">Góp ý về mục này</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Feedback Modal -->
+  <div class="modal-backdrop" id="feedback-modal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="fb-modal-heading">
+      <button type="button" class="modal-close" id="close-feedback-modal" aria-label="Close">×</button>
+      <h2 id="fb-modal-heading" data-i18n="fbModalTitle">Phụ huynh Góp ý (Feedback)</h2>
+      <p class="modal-sub" data-i18n="fbModalSub">Mọi nhận xét hoặc câu hỏi của Quý phụ huynh sẽ giúp lộ trình phù hợp nhất với các em.</p>
+
+      <div class="fb-grid">
+        <form id="feedback-form" class="fb-form">
+          <div class="form-group">
+            <label for="fb-parent" data-i18n="lblParent">Tên Phụ huynh *</label>
+            <input type="text" id="fb-parent" required />
+          </div>
+          <div class="form-group">
+            <label for="fb-topic" data-i18n="lblTopic">Mục muốn góp ý</label>
+            <input type="text" id="fb-topic" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblRating">Đánh giá mức độ rõ ràng &amp; phù hợp</label>
+            <div class="star-row" id="star-row">
+              <button type="button" class="star active" data-val="1">★</button>
+              <button type="button" class="star active" data-val="2">★</button>
+              <button type="button" class="star active" data-val="3">★</button>
+              <button type="button" class="star active" data-val="4">★</button>
+              <button type="button" class="star active" data-val="5">★</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fb-msg" data-i18n="lblMsg">Nội dung góp ý / Câu hỏi *</label>
+            <textarea id="fb-msg" rows="3" required></textarea>
+          </div>
+          <div class="fb-submit-row">
+            <button type="submit" class="btn-modal-primary" data-i18n="btnSubmit">Gửi góp ý</button>
+            <span id="fb-status" class="fb-status"></span>
+          </div>
+        </form>
+
+        <div class="fb-list-col">
+          <div class="fb-list-head">
+            <h3><span data-i18n="fbListTitle">Góp ý đã ghi nhận</span> (<span id="fb-count">0</span>)</h3>
+            <button type="button" id="btn-export-csv" class="btn-mini" data-i18n="btnExportCsv">Xuất CSV</button>
+          </div>
+          <div id="fb-list" class="fb-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

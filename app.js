@@ -1,0 +1,324 @@
+(function () {
+  const LANG_KEY = "roadmap_tree_lang_v1";
+  const FB_KEY = "roadmap_tree_feedback_v1";
+
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  let currentLang =
+    urlLang === "en" || urlLang === "vi"
+      ? urlLang
+      : localStorage.getItem(LANG_KEY) || "vi";
+
+  const pillarsRow = document.getElementById("pillars-row");
+  const langButtons = document.querySelectorAll(".lang-btn");
+  const paceButtons = document.querySelectorAll(".pace-btn");
+  const paceSummaryEl = document.getElementById("pace-summary");
+
+  let selectedPace = 2;
+
+  // Detail modal elements
+  const detailModal = document.getElementById("detail-modal");
+  const detailPillar = document.getElementById("detail-pillar");
+  const detailTitle = document.getElementById("detail-title");
+  const detailSub = document.getElementById("detail-sub");
+  const detailSessions = document.getElementById("detail-sessions");
+  const detailToFeedback = document.getElementById("detail-to-feedback");
+
+  // Feedback modal elements
+  const fbModal = document.getElementById("feedback-modal");
+  const fbForm = document.getElementById("feedback-form");
+  const fbParent = document.getElementById("fb-parent");
+  const fbTopic = document.getElementById("fb-topic");
+  const fbMsg = document.getElementById("fb-msg");
+  const fbStatus = document.getElementById("fb-status");
+  const fbList = document.getElementById("fb-list");
+  const fbCount = document.getElementById("fb-count");
+  const cornerFbCount = document.getElementById("corner-fb-count");
+  const starButtons = document.querySelectorAll("#star-row .star");
+
+  let selectedRating = 5;
+  let currentDetailTopic = "";
+
+  function t() {
+    return window.UI_TEXT[currentLang];
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang;
+
+    const dict = t();
+    document.title = dict.docTitle;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+
+    fbParent.placeholder = dict.phParent;
+    fbMsg.placeholder = dict.phMsg;
+
+    langButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+
+    renderTimePlan();
+    renderTree();
+    renderFeedbacks();
+  }
+
+  function renderTimePlan() {
+    const dict = t();
+    paceButtons.forEach((btn) => {
+      const p = Number(btn.dataset.pace);
+      btn.textContent = dict.paceOptions[p];
+      btn.classList.toggle("active", p === selectedPace);
+    });
+    const w1 = Math.round((42 / selectedPace) * 10) / 10;
+    const m1 = Math.round((w1 / 4.33) * 10) / 10;
+    const wt = Math.round((84 / selectedPace) * 10) / 10;
+    const mt = Math.round((wt / 4.33) * 10) / 10;
+    paceSummaryEl.textContent = dict.paceSummary(w1, m1, wt, mt);
+  }
+
+  paceButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedPace = Number(btn.dataset.pace);
+      renderTimePlan();
+    });
+  });
+
+  function renderTree() {
+    const pillars = window.ROADMAP_TREE[currentLang];
+    pillarsRow.innerHTML = "";
+
+    pillars.forEach((pillar) => {
+      const pillarEl = document.createElement("section");
+      pillarEl.className = `pillar theme-${pillar.theme}`;
+
+      const subBranchesHtml = pillar.subBranches
+        .map(
+          (sub, subIdx) => `
+          <div class="sub-branch">
+            <div class="sub-head">
+              <div class="sub-title">${escapeHtml(sub.title)}</div>
+              <span class="sub-span">${escapeHtml(sub.span)}</span>
+            </div>
+            <ul class="spine-list">
+              ${sub.items
+                .map(
+                  (item, itemIdx) => `
+                <li class="spine-item">
+                  <button type="button" class="item-btn" data-pillar="${pillar.id}" data-sub="${subIdx}" data-item="${itemIdx}">
+                    <span class="item-label">${escapeHtml(item.label)}</span>
+                    <span class="item-detail">${escapeHtml(item.detail)}</span>
+                  </button>
+                </li>`
+                )
+                .join("")}
+            </ul>
+          </div>`
+        )
+        .join("");
+
+      const outcomeHtml = pillar.bottomOutcome
+        .map(
+          (o) => `
+          <div class="outcome-leaf">
+            <span class="outcome-label">${escapeHtml(o.label)}</span>
+            <span class="outcome-detail">${escapeHtml(o.detail)}</span>
+          </div>`
+        )
+        .join("");
+
+      pillarEl.innerHTML = `
+        <div class="pillar-head">
+          <span class="pillar-icon" aria-hidden="true">${pillar.icon}</span>
+          <div class="pillar-title-group">
+            <h2 class="pillar-title">${escapeHtml(pillar.title)}</h2>
+            <span class="pillar-span">${escapeHtml(pillar.span)}</span>
+          </div>
+        </div>
+        <div class="pillar-stem" aria-hidden="true"></div>
+        <div class="sub-branches">${subBranchesHtml}</div>
+        <div class="bottom-stem" aria-hidden="true"></div>
+        <div class="bottom-outcomes">${outcomeHtml}</div>
+      `;
+
+      pillarsRow.appendChild(pillarEl);
+    });
+
+    pillarsRow.querySelectorAll(".item-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pillar = window.ROADMAP_TREE[currentLang].find((p) => p.id === btn.dataset.pillar);
+        const sub = pillar.subBranches[Number(btn.dataset.sub)];
+        const item = sub.items[Number(btn.dataset.item)];
+        openDetailModal(pillar, sub, item);
+      });
+    });
+  }
+
+  function openDetailModal(pillar, sub, item) {
+    currentDetailTopic = `${pillar.title} → ${sub.title} → ${item.label}`;
+    detailPillar.textContent = `${pillar.title} (${pillar.span}) • ${sub.title}`;
+    detailTitle.textContent = item.label;
+    detailSub.textContent = item.detail;
+    detailSessions.innerHTML = item.sessions
+      .map((s) => `<li>${escapeHtml(s)}</li>`)
+      .join("");
+    detailModal.hidden = false;
+  }
+
+  function closeDetailModal() {
+    detailModal.hidden = true;
+  }
+
+  function openFeedbackModal(prefillTopic) {
+    if (prefillTopic) {
+      fbTopic.value = prefillTopic;
+    } else if (!fbTopic.value) {
+      fbTopic.value = t().rootTitle;
+    }
+    fbModal.hidden = false;
+  }
+
+  function closeFeedbackModal() {
+    fbModal.hidden = true;
+  }
+
+  // Feedback storage
+  function loadFeedbacks() {
+    try {
+      const raw = localStorage.getItem(FB_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return [];
+  }
+
+  function saveFeedbacks(items) {
+    localStorage.setItem(FB_KEY, JSON.stringify(items));
+  }
+
+  function updateStars(val) {
+    selectedRating = val;
+    starButtons.forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.val) <= val);
+    });
+  }
+
+  function renderFeedbacks() {
+    const items = loadFeedbacks();
+    fbCount.textContent = String(items.length);
+    cornerFbCount.textContent = String(items.length);
+
+    if (items.length === 0) {
+      fbList.innerHTML = `<p style="font-size:0.84rem;color:#64748b;">${escapeHtml(t().fbEmpty)}</p>`;
+      return;
+    }
+
+    const locale = currentLang === "en" ? "en-US" : "vi-VN";
+    fbList.innerHTML = items
+      .map((it) => {
+        const stars = "★".repeat(it.rating) + "☆".repeat(5 - it.rating);
+        return `
+          <article class="fb-card">
+            <div class="fb-card-top">
+              <span>${escapeHtml(it.parent)}</span>
+              <span class="fb-card-stars">${stars}</span>
+            </div>
+            ${it.topic ? `<span class="fb-card-topic">${escapeHtml(it.topic)}</span>` : ""}
+            <p>${escapeHtml(it.message)}</p>
+            <div class="fb-card-time">${new Date(it.createdAt).toLocaleString(locale)}</div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // Events
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  document.getElementById("open-feedback-btn").addEventListener("click", () => openFeedbackModal());
+  document.getElementById("print-btn").addEventListener("click", () => window.print());
+  document.getElementById("close-detail-modal").addEventListener("click", closeDetailModal);
+  document.getElementById("close-feedback-modal").addEventListener("click", closeFeedbackModal);
+
+  detailToFeedback.addEventListener("click", () => {
+    closeDetailModal();
+    openFeedbackModal(currentDetailTopic);
+  });
+
+  detailModal.addEventListener("click", (e) => {
+    if (e.target === detailModal) closeDetailModal();
+  });
+
+  fbModal.addEventListener("click", (e) => {
+    if (e.target === fbModal) closeFeedbackModal();
+  });
+
+  starButtons.forEach((btn) => {
+    btn.addEventListener("click", () => updateStars(Number(btn.dataset.val)));
+  });
+
+  fbForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const parent = fbParent.value.trim();
+    const message = fbMsg.value.trim();
+    if (!parent || !message) return;
+
+    const items = loadFeedbacks();
+    items.unshift({
+      id: Date.now(),
+      parent,
+      topic: fbTopic.value.trim(),
+      rating: selectedRating,
+      message,
+      createdAt: new Date().toISOString()
+    });
+    saveFeedbacks(items);
+    renderFeedbacks();
+
+    fbForm.reset();
+    updateStars(5);
+    fbStatus.textContent = t().fbSuccess;
+    setTimeout(() => {
+      fbStatus.textContent = "";
+    }, 3500);
+  });
+
+  document.getElementById("btn-export-csv").addEventListener("click", () => {
+    const items = loadFeedbacks();
+    const header =
+      currentLang === "en"
+        ? ["Timestamp", "Parent", "Topic", "Rating", "Feedback"]
+        : ["Thoi gian", "Phu huynh", "Muc gop y", "Danh gia", "Noi dung"];
+    const rows = items.map((i) =>
+      [i.createdAt, i.parent, i.topic || "", i.rating, i.message]
+        .map((c) => `"${String(c).replace(/"/g, '""')}"`)
+        .join(",")
+    );
+    const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "roadmap-parent-feedback.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  applyLanguage(currentLang);
+})();
