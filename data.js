@@ -2,7 +2,7 @@ window.UI_TEXT = {
   vi: {
     docTitle: "Sơ đồ Lộ trình 84 Buổi (v2.0): Fullstack Web & AI Engineer",
     rootTitle: "Fullstack Web & AI Engineer",
-    rootSubtitle: "Lộ trình 1-1 (84 buổi) • Git/GitHub từ GĐ 1 • PostgreSQL + pgvector • Test & Deploy sớm",
+    rootSubtitle: "Lộ trình 1-1 (84 buổi) • Git/GitHub từ Buổi 9 • PostgreSQL + pgvector • Test & Deploy sớm",
     paceLabel: "Kế hoạch thời gian:",
     paceOptions: {
       2: "2 buổi/tuần",
@@ -38,7 +38,7 @@ window.UI_TEXT = {
   en: {
     docTitle: "84-Session Roadmap Tree (v2.0): Fullstack Web & AI Engineer",
     rootTitle: "Fullstack Web & AI Engineer",
-    rootSubtitle: "1-on-1 Roadmap (84 Sessions) • Early Git/GitHub • PostgreSQL + pgvector • Early Test & Deploy",
+    rootSubtitle: "1-on-1 Roadmap (84 Sessions) • Git/GitHub from S9 • PostgreSQL + pgvector • Early Test & Deploy",
     paceLabel: "Time Plan:",
     paceOptions: {
       2: "2/wk",
@@ -87,8 +87,8 @@ window.ROADMAP_TREE = {
           span: "Buổi 1 – 14",
           items: [
             {
-              label: "Python Cốt lõi & Git/GitHub",
-              detail: "(Biến, If/Else, Git/GitHub từ Buổi 2, Vòng lặp, Dict/JSON, Test sớm)",
+              label: "Python Cốt lõi",
+              detail: "(Biến, If/Else, Vòng lặp, List/Tuple, Dict/JSON & assert test nhẹ)",
               sessions: [
                 {
                   num: "Buổi 1",
@@ -98,99 +98,99 @@ window.ROADMAP_TREE = {
                 },
                 {
                   num: "Buổi 2",
-                  title: "Rẽ nhánh (if/else) & Git/GitHub đầu tiên",
-                  lesson: "Toán tử logic, câu lệnh if / elif / else kiểm tra dữ liệu đầu vào; sau đó tạo kho GitHub đầu tiên và đẩy code Buổi 1–2 lên (git init, add, commit, push).",
-                  homework: "Bổ sung 5 luật kiểm tra dữ liệu biên (số âm, chuỗi rỗng...) và push commit lên GitHub."
+                  title: "Cấu trúc Rẽ nhánh & Luật kiểm tra",
+                  lesson: "Toán tử logic và câu lệnh điều kiện if / elif / else. Xây dựng bộ quy tắc kiểm tra dữ liệu đầu vào cho dự án.",
+                  homework: "Bổ sung 5 luật kiểm tra dữ liệu biên (số âm, chuỗi rỗng, định dạng email) vào script dự án."
                 },
                 {
                   num: "Buổi 3",
-                  title: "Vòng lặp, Tối ưu & Git Branch",
-                  lesson: "Vòng lặp for, while, break, continue, List Comprehension chuẩn Python và tách nhánh tính năng cơ bản (git branch / merge).",
-                  homework: "Tạo nhánh mới, viết menu dòng lệnh chạy lặp liên tục kèm lọc danh sách rồi merge vào main."
+                  title: "Vòng lặp & Tối ưu List Comprehension",
+                  lesson: "Vòng lặp for, while, break, continue và viết code ngắn gọn chuẩn Python với List Comprehension.",
+                  homework: "Xây dựng menu dòng lệnh chạy lặp liên tục kèm lọc danh sách dữ liệu bằng List Comprehension."
                 },
                 {
                   num: "Buổi 4",
-                  title: "List, Tuple, venv & Bài Test đầu tiên",
-                  lesson: "Thao tác thêm, sửa, xóa, sắp xếp, slicing với List/Tuple. Tạo môi trường ảo (venv + .gitignore) để cài pytest và viết những bài test tự động đầu tiên.",
-                  homework: "Hoàn thiện bộ lọc & sắp xếp dữ liệu dự án kèm ít nhất 5 test case pytest chạy xanh."
+                  title: "List, Tuple & Kiểm thử nhẹ (assert)",
+                  lesson: "Thao tác thêm, sửa, xóa, sắp xếp, cắt lát (slicing) với List/Tuple; làm quen viết kiểm thử nhỏ đầu tiên bằng câu lệnh assert có sẵn của Python.",
+                  homework: "Hoàn thiện bộ lọc & sắp xếp dữ liệu dự án kèm ít nhất 5 dòng assert kiểm tra kết quả đúng."
                 },
                 {
                   num: "Buổi 5",
                   title: "Dictionary, Set & Tư duy JSON",
-                  lesson: "Cấu trúc Key-Value lồng nhau (nền tảng dữ liệu JSON cho Web & AI), tập hợp Set loại trùng lặp và test logic truy xuất.",
-                  homework: "Thiết kế cấu trúc Dictionary lồng nhau cho thực thể chính của dự án và viết test kiểm tra trường thiếu."
+                  lesson: "Cấu trúc Key-Value lồng nhau (nền tảng dữ liệu JSON cho Web & AI), tập hợp Set loại trùng lặp và kiểm thử logic truy xuất bằng assert.",
+                  homework: "Thiết kế cấu trúc Dictionary lồng nhau cho thực thể chính của dự án kèm bộ kiểm tra trường thiếu."
                 }
               ]
             },
             {
-              label: "Hàm, File & Unit Test",
-              detail: "(def, Type Hints, pytest, JSON/CSV, Try/Except)",
+              label: "Hàm, File, venv & pytest",
+              detail: "(def, Type Hints, Lambda, JSON/CSV, venv/pip, pytest, Try/Except)",
               sessions: [
                 {
                   num: "Buổi 6",
-                  title: "Hàm (def), Type Hints & pytest",
-                  lesson: "Tách logic thành hàm tái sử dụng, phạm vi biến (Scope), viết Type Hints chuẩn và tổ chức thư mục tests/ với pytest.",
-                  homework: "Tái cấu trúc toàn bộ code cũ thành các hàm có Type Hints và đạt tối thiểu 8 unit test chạy qua."
+                  title: "Hàm (def), Scope & Type Hints",
+                  lesson: "Tách logic thành các hàm tái sử dụng, hiểu phạm vi biến (Scope), viết Type Hints chuẩn và gom các kiểm thử assert thành hàm test riêng.",
+                  homework: "Tái cấu trúc toàn bộ code Buổi 1–5 thành các hàm có Type Hints rõ ràng kèm ít nhất 8 kiểm thử."
                 },
                 {
                   num: "Buổi 7",
                   title: "Hàm Nâng cao & Xử lý Chuỗi",
                   lesson: "*args, **kwargs, hàm ẩn danh lambda, map/filter và chuẩn hóa chuỗi văn bản (tìm kiếm không phân biệt hoa thường, cắt khoảng trắng).",
-                  homework: "Xây dựng hàm tìm kiếm & chuẩn hóa văn bản linh hoạt cho dự án, kèm bộ test các trường hợp chuỗi lỗi."
+                  homework: "Xây dựng hàm tìm kiếm & chuẩn hóa văn bản linh hoạt cho dự án, kiểm thử các trường hợp chuỗi lỗi."
                 },
                 {
                   num: "Buổi 8",
-                  title: "Đọc/Ghi File, pip & Bắt lỗi",
-                  lesson: "Lưu và nạp dữ liệu từ file JSON/CSV, quản lý thư viện qua requirements.txt và xử lý ngoại lệ (try / except / finally).",
-                  homework: "Hoàn thiện bản CLI lưu bền vững ra JSON/CSV không bị crash khi file lỗi; đẩy bản phát hành đầu tiên lên GitHub."
+                  title: "File JSON/CSV, venv/pip, pytest & Bắt lỗi",
+                  lesson: "Đọc/ghi dữ liệu ra file JSON/CSV, xử lý ngoại lệ (try / except / finally); tạo môi trường ảo (venv), cài pytest qua pip và xuất requirements.txt để chốt bản CLI đầu tiên (v0.1).",
+                  homework: "Chuyển toàn bộ kiểm thử sang thư mục tests/ chạy xanh bằng pytest và hoàn thiện bản CLI lưu bền vững."
                 }
               ]
             },
             {
-              label: "Lập trình OOP Thực chiến",
-              detail: "(Class, Object, Đóng gói, Kế thừa, Đa hình, ABC)",
+              label: "OOP & Git/GitHub (từ Buổi 9)",
+              detail: "(Git/GitHub v0.1, Class, Object, Đóng gói, Kế thừa, Đa hình, ABC)",
               sessions: [
                 {
                   num: "Buổi 9",
-                  title: "Nhập môn OOP (Class & Object)",
-                  lesson: "Tư duy hướng đối tượng: bản thiết kế Class, thực thể Object, hàm khởi tạo __init__ và từ khóa self.",
-                  homework: "Chuyển thực thể chính của dự án từ Dictionary sang Class kèm 3 phương thức cơ bản và unit test."
+                  title: "Git/GitHub (v0.1) & Nhập môn OOP",
+                  lesson: "Khởi tạo Git & GitHub (.gitignore, git init/add/commit/push) để lưu thành quả 8 buổi GĐ 1 làm mốc v0.1 trước khi nâng cấp; sau đó làm quen OOP (Class, Object, __init__, self).",
+                  homework: "Chuyển thực thể chính từ Dictionary sang Class kèm 3 phương thức cơ bản, chạy pytest và commit/push lên GitHub."
                 },
                 {
                   num: "Buổi 10",
                   title: "Thuộc tính, Phương thức & Dunder",
-                  lesson: "Phân biệt biến Class vs biến Instance, viết phương thức xử lý nghiệp vụ và tùy biến hiển thị (__str__, __repr__).",
-                  homework: "Thêm bộ đếm/thống kê ở cấp Class và chuẩn hóa chuỗi hiển thị __str__ / __repr__ cho toàn bộ đối tượng."
+                  lesson: "Phân biệt biến Class vs biến Instance, viết phương thức xử lý nghiệp vụ và tùy biến hiển thị (__str__, __repr__) kèm thói quen commit mỗi buổi.",
+                  homework: "Thêm bộ đếm/thống kê cấp Class, chuẩn hóa __str__ / __repr__ và push commit gọn gàng lên GitHub."
                 },
                 {
                   num: "Buổi 11",
                   title: "Tính Đóng gói & @property",
                   lesson: "Bảo vệ thuộc tính nhạy cảm (Public/Private), dùng @property Getter/Setter để chặn dữ liệu sai ngay khi gán.",
-                  homework: "Áp dụng @property kiểm tra dữ liệu hợp lệ (VD: giá > 0, trạng thái hợp lệ) và viết pytest bắt lỗi ValueError."
+                  homework: "Áp dụng @property kiểm tra dữ liệu hợp lệ (VD: giá > 0, trạng thái hợp lệ), viết pytest bắt lỗi ValueError và push lên GitHub."
                 },
                 {
                   num: "Buổi 12",
                   title: "Tính Kế thừa & super()",
                   lesson: "Tái sử dụng mã giữa lớp cha – lớp con, ghi đè phương thức (Method Overriding) và gọi logic lớp cha bằng super().",
-                  homework: "Mở rộng ít nhất 2 lớp con chuyên biệt cho dự án (VD: phân loại sản phẩm/người dùng) kèm test kế thừa."
+                  homework: "Mở rộng ít nhất 2 lớp con chuyên biệt cho dự án kèm test kế thừa và push lên GitHub."
                 },
                 {
                   num: "Buổi 13",
                   title: "Đa hình & Trừu tượng (abc)",
                   lesson: "Tính Đa hình (Polymorphism) và thiết kế giao diện chuẩn bằng Abstract Base Class (module abc) để dễ thay thế tầng lưu trữ.",
-                  homework: "Thiết kế lớp trừu tượng StorageInterface để dự án có thể đổi từ JSON sang Database mà không sửa logic chính."
+                  homework: "Thiết kế lớp trừu tượng StorageInterface để dự án có thể đổi từ JSON sang PostgreSQL mà không sửa logic chính."
                 }
               ]
             },
             {
-              label: "Tái cấu trúc & Bộ Test",
-              detail: "(Hệ Class sạch sẽ + bộ pytest tự động trên GitHub)",
+              label: "Tái cấu trúc, Git Branch & Test",
+              detail: "(git branch/merge, hệ Class chuẩn + bộ pytest tự động v0.2)",
               sessions: [
                 {
                   num: "Buổi 14",
-                  title: "Tái cấu trúc Toàn bộ Dự án OOP",
-                  lesson: "Tách mã nguồn thành thư mục models/, services/, tests/ sạch sẽ, review code và chốt phiên bản Python OOP hoàn chỉnh.",
-                  homework: "Viết README giải thích sơ đồ các Class, chạy xanh toàn bộ pytest và gắn tag v0.2 trên GitHub."
+                  title: "Tái cấu trúc OOP & Git Branch/Merge",
+                  lesson: "Thực hành tách nhánh (git branch) để tái cấu trúc toàn bộ dự án thành models/, services/, tests/ sạch sẽ, review code rồi merge vào main.",
+                  homework: "Viết README giải thích sơ đồ các Class, chạy xanh toàn bộ pytest và gắn mốc v0.2 trên GitHub."
                 }
               ]
             }
@@ -812,8 +812,8 @@ window.ROADMAP_TREE = {
           span: "Sessions 1 – 14",
           items: [
             {
-              label: "Core Python & Early Git",
-              detail: "(Variables, If/Else, Git/GitHub from S2, Loops, Dict/JSON, First Tests)",
+              label: "Core Python",
+              detail: "(Variables, If/Else, Loops, List/Tuple, Dict/JSON & assert checks)",
               sessions: [
                 {
                   num: "Session 1",
@@ -823,98 +823,98 @@ window.ROADMAP_TREE = {
                 },
                 {
                   num: "Session 2",
-                  title: "Conditionals & First Git/GitHub Push",
-                  lesson: "Logical operators and if / elif / else validation rules, then initialize the project's GitHub repository and push Sessions 1–2 code (git init, add, commit, push).",
-                  homework: "Add 5 edge-case validation rules (negative numbers, empty text, format checks) and push to GitHub."
+                  title: "Conditionals & Input Validation",
+                  lesson: "Logical operators and if / elif / else branching. Build core input validation rules for the project.",
+                  homework: "Add 5 edge-case validation rules (negative numbers, empty text, format checks) to the project script."
                 },
                 {
                   num: "Session 3",
-                  title: "Loops, Optimization & Git Branches",
-                  lesson: "for/while loops, break/continue, Pythonic List Comprehensions, and working on Git feature branches (branch & merge).",
-                  homework: "Create a feature branch, build an interactive loop menu with List Comprehension filtering, and merge back to main."
+                  title: "Loops & List Comprehensions",
+                  lesson: "for/while loops, break/continue, and concise Pythonic List Comprehensions.",
+                  homework: "Build an interactive loop menu that filters project records with List Comprehensions."
                 },
                 {
                   num: "Session 4",
-                  title: "Lists, Tuples, venv & First Tests",
-                  lesson: "Adding, editing, deleting, sorting, and slicing Lists/Tuples. Introduce virtual environments (venv + .gitignore) right when installing pytest to write the first automated tests.",
-                  homework: "Implement list sorting/filtering for project records plus at least 5 passing pytest unit tests."
+                  title: "Lists, Tuples & First Checks (assert)",
+                  lesson: "Adding, editing, deleting, sorting, and slicing Lists/Tuples; introduce lightweight automated checks using Python's built-in assert.",
+                  homework: "Implement list sorting/filtering for project records backed by at least 5 assert checks."
                 },
                 {
                   num: "Session 5",
                   title: "Dictionaries, Sets & JSON Mindset",
-                  lesson: "Nested Key-Value structures (the exact foundation for Web & AI JSON), Sets for deduplication, and data-logic tests.",
-                  homework: "Design the nested Dictionary structure for the core project entity and write tests for missing keys."
+                  lesson: "Nested Key-Value structures (the exact foundation for Web & AI JSON), Sets for deduplication, and assert checks for data logic.",
+                  homework: "Design the nested Dictionary structure for the core project entity and verify missing-key behavior."
                 }
               ]
             },
             {
-              label: "Functions, Files & pytest",
-              detail: "(def, Type Hints, pytest suite, JSON/CSV, Try/Except)",
+              label: "Functions, Files, venv & pytest",
+              detail: "(def, Type Hints, Lambda, JSON/CSV, venv/pip, pytest, Try/Except)",
               sessions: [
                 {
                   num: "Session 6",
-                  title: "Functions, Type Hints & pytest Suite",
-                  lesson: "Modular functions, variable scope, clean Type Hints, and organizing a proper tests/ directory with pytest.",
-                  homework: "Refactor earlier scripts into typed functions with at least 8 passing pytest unit tests."
+                  title: "Functions, Scope & Type Hints",
+                  lesson: "Break logic into reusable functions, understand Scope, write clean Type Hints, and group assert checks into dedicated test functions.",
+                  homework: "Refactor Sessions 1–5 code into cleanly typed functions backed by at least 8 tests."
                 },
                 {
                   num: "Session 7",
                   title: "Advanced Functions & Text Processing",
                   lesson: "*args, **kwargs, lambda, map/filter, and text normalization (case-insensitive search, trimming, formatting).",
-                  homework: "Build a flexible text search/cleaning helper for the project with unit tests covering messy inputs."
+                  homework: "Build a flexible text search/cleaning helper for the project with tests covering messy inputs."
                 },
                 {
                   num: "Session 8",
-                  title: "JSON/CSV Files, pip & Error Handling",
-                  lesson: "Reading/writing JSON & CSV files, managing packages via requirements.txt, and exception handling (try / except / finally).",
-                  homework: "Complete a crash-safe CLI that persists data to JSON/CSV and push milestone v0.1 to GitHub."
+                  title: "JSON/CSV Files, venv/pip, pytest & Error Handling",
+                  lesson: "Read/write JSON & CSV files with try/except/finally; create a virtual environment (venv), install pytest via pip, export requirements.txt, and finalize the first working CLI (v0.1).",
+                  homework: "Move all tests into tests/ passing under pytest and polish the crash-safe CLI."
                 }
               ]
             },
             {
-              label: "OOP Practice",
-              detail: "(Class, Object, Encapsulation, Inheritance, Polymorphism, ABC)",
+              label: "OOP & Git/GitHub (from S9)",
+              detail: "(Git/GitHub v0.1, Class, Object, Encapsulation, Inheritance, ABC)",
               sessions: [
                 {
                   num: "Session 9",
-                  title: "Intro to OOP (Class & Object)",
-                  lesson: "Object-oriented design: Class blueprints, Object instances, __init__ constructor, and self.",
-                  homework: "Convert the main project entity from plain Dictionaries into a Class with 3 methods and unit tests."
+                  title: "Git/GitHub (v0.1) & Intro to OOP",
+                  lesson: "Initialize Git & GitHub (.gitignore, git init/add/commit/push) to safely snapshot Phase 1's working CLI as v0.1 before refactoring; then introduce OOP (Class, Object, __init__, self).",
+                  homework: "Convert the main project entity from plain Dictionaries into a Class with 3 methods, run pytest, and commit/push to GitHub."
                 },
                 {
                   num: "Session 10",
                   title: "Attributes, Methods & Dunder Methods",
-                  lesson: "Class vs Instance variables, domain methods, and clean display formatting with __str__ and __repr__.",
-                  homework: "Add Class-level counters/helpers and clean __str__ / __repr__ formatting across all models."
+                  lesson: "Class vs Instance variables, domain methods, and clean display formatting (__str__, __repr__) while practicing clean per-session Git commits.",
+                  homework: "Add Class-level counters/helpers, polish __str__ / __repr__, and push clean commits to GitHub."
                 },
                 {
                   num: "Session 11",
                   title: "Encapsulation & @property",
                   lesson: "Protecting internal attributes (Public/Private) and using @property getters/setters to enforce valid data.",
-                  homework: "Add @property validation (e.g., positive prices, allowed statuses) with pytest tests checking ValueError."
+                  homework: "Add @property validation (e.g., positive prices, allowed statuses) with pytest ValueError checks and push to GitHub."
                 },
                 {
                   num: "Session 12",
                   title: "Inheritance & super()",
                   lesson: "Reusing code across parent-child classes, Method Overriding, and extending parent behavior with super().",
-                  homework: "Create at least 2 specialized subclasses for the project with unit tests verifying inherited behavior."
+                  homework: "Create at least 2 specialized subclasses with unit tests verifying inherited behavior and push to GitHub."
                 },
                 {
                   num: "Session 13",
                   title: "Polymorphism & Abstraction (abc)",
                   lesson: "Polymorphism and clean contracts with Abstract Base Classes (abc) so storage backends can be swapped cleanly.",
-                  homework: "Define an abstract StorageInterface so the app can later switch from JSON to PostgreSQL without rewriting logic."
+                  homework: "Define an abstract StorageInterface so the app can switch from JSON to PostgreSQL without rewriting business logic."
                 }
               ]
             },
             {
-              label: "Refactor & Test Suite",
-              detail: "(Clean Class architecture + automated pytest on GitHub)",
+              label: "Refactor, Git Branch & Tests",
+              detail: "(git branch/merge, clean Class architecture + pytest suite v0.2)",
               sessions: [
                 {
                   num: "Session 14",
-                  title: "Full OOP Project Refactor",
-                  lesson: "Organize the codebase cleanly into models/, services/, and tests/; review design quality and finalize the OOP phase.",
+                  title: "OOP Refactor & Git Branch/Merge",
+                  lesson: "Practice feature branching (git branch / merge) to organize the codebase into clean models/, services/, and tests/ folders and finalize OOP.",
                   homework: "Update README with a class overview diagram, ensure all pytest suites pass, and tag v0.2 on GitHub."
                 }
               ]
