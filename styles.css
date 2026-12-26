@@ -227,9 +227,9 @@ body {
 /* 3 Main Pillars Row with top orthogonal connector bar */
 .pillars-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(300px, 1fr));
-  gap: 16px;
-  min-width: 932px;
+  grid-template-columns: repeat(3, minmax(320px, 1fr));
+  gap: 18px;
+  min-width: 996px;
   position: relative;
 }
 
@@ -240,6 +240,7 @@ body {
   flex-direction: column;
   align-items: center;
   padding-top: 26px;
+  min-width: 0;
 }
 
 /* Top horizontal bar connecting 3 pillars */
@@ -247,8 +248,8 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  left: -8px;
-  right: -8px;
+  left: -9px;
+  right: -9px;
   height: 2.5px;
   background: var(--line-dark);
 }
@@ -343,8 +344,8 @@ body {
 
 .sub-branches {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
   width: 100%;
 }
 
@@ -353,6 +354,7 @@ body {
   padding-top: 22px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 /* Horizontal bar linking the 2 sub-branches */
@@ -360,8 +362,8 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  left: -7px;
-  right: -7px;
+  left: -6px;
+  right: -6px;
   height: 2px;
   background: var(--branch-line);
 }
@@ -476,19 +478,21 @@ body {
 
 .item-label {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .item-detail {
   display: block;
-  font-size: 0.79rem;
+  font-size: 0.77rem;
   font-weight: 500;
   color: var(--ink-soft);
   line-height: 1.32;
   margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 
 /* Bottom fan-out summary (echoes bottom arrows in reference image) */
