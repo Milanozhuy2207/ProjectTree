@@ -76,6 +76,37 @@ body {
   font-weight: 700;
   color: var(--ink-soft);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.icon-svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-xs {
+  width: 13px;
+  height: 13px;
+}
+
+.icon-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-pillar {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.9;
 }
 
 .lang-btn.active {
@@ -294,8 +325,16 @@ body {
 }
 
 .pillar-icon {
-  font-size: 1.55rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--branch-hover);
+  color: var(--branch-color);
+  border: 1.5px solid var(--branch-line);
+  flex-shrink: 0;
 }
 
 .pillar-title-group {
@@ -702,10 +741,43 @@ body {
 }
 
 .session-block-label {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-weight: 700;
   font-size: 0.78rem;
   margin-right: 4px;
+}
+
+.quarter-banner-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.quarter-banner-row + .quarter-banner-row {
+  margin-top: 4px;
+}
+
+.quarter-banner-row .icon-svg {
+  margin-top: 2px;
+}
+
+.review-list li {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+  color: #14532d;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.review-list li .icon-svg {
+  margin-top: 2px;
+  color: #15803d;
 }
 
 .session-lesson .session-block-label {

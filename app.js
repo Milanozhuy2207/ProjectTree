@@ -49,6 +49,25 @@
   let currentDetailTopic = "";
   let cachedFeedbacks = loadLocalFeedbacks();
 
+  const ICONS = {
+    "database-code":
+      '<svg class="icon-svg icon-pillar" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>',
+    globe:
+      '<svg class="icon-svg icon-pillar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 3.6 9 13.5 13.5 0 0 1-3.6 9 13.5 13.5 0 0 1-3.6-9A13.5 13.5 0 0 1 12 3z"/></svg>',
+    "ai-chip":
+      '<svg class="icon-svg icon-pillar" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+    target:
+      '<svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    code:
+      '<svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    book:
+      '<svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-7a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h8z"/></svg>',
+    homework:
+      '<svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>',
+    check:
+      '<svg class="icon-svg icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+  };
+
   function t() {
     return window.UI_TEXT[currentLang];
   }
@@ -135,7 +154,7 @@
     `;
 
     reviewList.innerHTML = data.reviews
-      .map((item) => `<li>✅ ${escapeHtml(item)}</li>`)
+      .map((item) => `<li>${ICONS.check}<span>${escapeHtml(item)}</span></li>`)
       .join("");
   }
 
@@ -184,7 +203,7 @@
 
       pillarEl.innerHTML = `
         <div class="pillar-head">
-          <span class="pillar-icon" aria-hidden="true">${pillar.icon}</span>
+          <span class="pillar-icon" aria-hidden="true">${ICONS[pillar.icon] || ""}</span>
           <div class="pillar-title-group">
             <h2 class="pillar-title">${escapeHtml(pillar.title)}</h2>
             <span class="pillar-span">${escapeHtml(pillar.span)}</span>
@@ -223,8 +242,8 @@
     if (qInfo) {
       detailQuarterBanner.hidden = false;
       detailQuarterBanner.innerHTML = `
-        <div><strong>🎯 ${escapeHtml(dict.quarterGoalLabel)} (${escapeHtml(qInfo.q)}):</strong> ${escapeHtml(qInfo.goal)}</div>
-        <div><strong>🧩 ${escapeHtml(dict.algoBannerLabel)}:</strong> ${escapeHtml(qInfo.algo)}</div>
+        <div class="quarter-banner-row">${ICONS.target}<span><strong>${escapeHtml(dict.quarterGoalLabel)} (${escapeHtml(qInfo.q)}):</strong> ${escapeHtml(qInfo.goal)}</span></div>
+        <div class="quarter-banner-row">${ICONS.code}<span><strong>${escapeHtml(dict.algoBannerLabel)}:</strong> ${escapeHtml(qInfo.algo)}</span></div>
       `;
     } else {
       detailQuarterBanner.hidden = true;
@@ -239,11 +258,11 @@
             <h4 class="session-card-title">${escapeHtml(s.title)}</h4>
           </div>
           <div class="session-block session-lesson">
-            <span class="session-block-label">📘 ${escapeHtml(dict.lessonLabel)}:</span>
+            <span class="session-block-label">${ICONS.book}${escapeHtml(dict.lessonLabel)}:</span>
             <span>${escapeHtml(s.lesson)}</span>
           </div>
           <div class="session-block session-homework">
-            <span class="session-block-label">📝 ${escapeHtml(dict.homeworkLabel)}:</span>
+            <span class="session-block-label">${ICONS.homework}${escapeHtml(dict.homeworkLabel)}:</span>
             <span>${escapeHtml(s.homework)}</span>
           </div>
         </article>`

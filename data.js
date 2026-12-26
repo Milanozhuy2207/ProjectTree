@@ -155,7 +155,7 @@ window.ROADMAP_TREE = {
     {
       id: "python-sql",
       theme: "blue",
-      icon: "🐍",
+      icon: "database-code",
       title: "Python, OOP & PostgreSQL",
       span: "Quý 1–2 • Buổi 1 – 20",
       subBranches: [
@@ -356,7 +356,7 @@ window.ROADMAP_TREE = {
     {
       id: "fullstack-web",
       theme: "crimson",
-      icon: "🌐",
+      icon: "globe",
       title: "Fullstack Web & AI Sớm",
       span: "Quý 3–4 • Buổi 21 – 42",
       subBranches: [
@@ -569,7 +569,7 @@ window.ROADMAP_TREE = {
     {
       id: "ai-engineer",
       theme: "green",
-      icon: "🤖",
+      icon: "ai-chip",
       title: "AI Engineer, RAG & Agents",
       span: "Quý 5–8 • Buổi 43 – 84",
       subBranches: [
@@ -904,7 +904,7 @@ window.ROADMAP_TREE = {
     {
       id: "python-sql",
       theme: "blue",
-      icon: "🐍",
+      icon: "database-code",
       title: "Python, OOP & PostgreSQL",
       span: "Q1–Q2 • Sessions 1 – 20",
       subBranches: [
@@ -1105,7 +1105,7 @@ window.ROADMAP_TREE = {
     {
       id: "fullstack-web",
       theme: "crimson",
-      icon: "🌐",
+      icon: "globe",
       title: "Fullstack Web & Early AI",
       span: "Q3–Q4 • Sessions 21 – 42",
       subBranches: [
@@ -1318,7 +1318,7 @@ window.ROADMAP_TREE = {
     {
       id: "ai-engineer",
       theme: "green",
-      icon: "🤖",
+      icon: "ai-chip",
       title: "AI Engineer, RAG & Agents",
       span: "Q5–Q8 • Sessions 43 – 84",
       subBranches: [
