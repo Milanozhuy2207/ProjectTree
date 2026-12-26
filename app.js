@@ -15,15 +15,22 @@
   const paceButtons = document.querySelectorAll(".pace-btn");
   const paceSummaryEl = document.getElementById("pace-summary");
 
-  let selectedPace = 2;
+  let selectedPace = 1;
 
   // Detail modal elements
   const detailModal = document.getElementById("detail-modal");
   const detailPillar = document.getElementById("detail-pillar");
   const detailTitle = document.getElementById("detail-title");
   const detailSub = document.getElementById("detail-sub");
+  const detailQuarterBanner = document.getElementById("detail-quarter-banner");
   const detailSessions = document.getElementById("detail-sessions");
   const detailToFeedback = document.getElementById("detail-to-feedback");
+
+  // Rules modal elements
+  const rulesModal = document.getElementById("rules-modal");
+  const rulesList = document.getElementById("rules-list");
+  const algoTable = document.getElementById("algo-table");
+  const reviewList = document.getElementById("review-list");
 
   // Feedback modal elements
   const fbModal = document.getElementById("feedback-modal");
@@ -68,6 +75,7 @@
 
     renderTimePlan();
     renderTree();
+    renderRulesModalContent();
     renderFeedbacks();
   }
 
@@ -78,11 +86,7 @@
       btn.textContent = dict.paceOptions[p];
       btn.classList.toggle("active", p === selectedPace);
     });
-    const w1 = Math.round((42 / selectedPace) * 10) / 10;
-    const m1 = Math.round((w1 / 4.33) * 10) / 10;
-    const wt = Math.round((84 / selectedPace) * 10) / 10;
-    const mt = Math.round((wt / 4.33) * 10) / 10;
-    paceSummaryEl.textContent = dict.paceSummary(w1, m1, wt, mt);
+    paceSummaryEl.textContent = dict.paceSummary(selectedPace);
   }
 
   paceButtons.forEach((btn) => {
@@ -91,6 +95,49 @@
       renderTimePlan();
     });
   });
+
+  function renderRulesModalContent() {
+    const data = window.RULES_AND_ALGO[currentLang];
+    rulesList.innerHTML = data.rules
+      .map(
+        (r) => `
+        <div class="rule-card">
+          <strong>${escapeHtml(r.title)}</strong>
+          <span>${escapeHtml(r.desc)}</span>
+        </div>`
+      )
+      .join("");
+
+    const colQ = currentLang === "en" ? "Quarter" : "Quý";
+    const colGoal = currentLang === "en" ? "Quarterly Goal" : "Mục tiêu cuối Quý";
+    const colAlgo = currentLang === "en" ? "Parallel Algorithm Practice" : "Luyện Thuật toán song song";
+
+    algoTable.innerHTML = `
+      <thead>
+        <tr>
+          <th style="width:105px;">${colQ}</th>
+          <th>${colGoal}</th>
+          <th>${colAlgo}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.quarters
+          .map(
+            (q) => `
+          <tr>
+            <td><strong>${escapeHtml(q.q)}</strong></td>
+            <td>${escapeHtml(q.goal)}</td>
+            <td>${escapeHtml(q.algo)}</td>
+          </tr>`
+          )
+          .join("")}
+      </tbody>
+    `;
+
+    reviewList.innerHTML = data.reviews
+      .map((item) => `<li>✅ ${escapeHtml(item)}</li>`)
+      .join("");
+  }
 
   function renderTree() {
     const pillars = window.ROADMAP_TREE[currentLang];
@@ -168,6 +215,21 @@
     detailPillar.textContent = `${pillar.title} (${pillar.span}) • ${sub.title}`;
     detailTitle.textContent = item.label;
     detailSub.textContent = item.detail;
+
+    const qInfo =
+      typeof item.quarterIdx === "number"
+        ? window.RULES_AND_ALGO[currentLang].quarters[item.quarterIdx]
+        : null;
+    if (qInfo) {
+      detailQuarterBanner.hidden = false;
+      detailQuarterBanner.innerHTML = `
+        <div><strong>🎯 ${escapeHtml(dict.quarterGoalLabel)} (${escapeHtml(qInfo.q)}):</strong> ${escapeHtml(qInfo.goal)}</div>
+        <div><strong>🧩 ${escapeHtml(dict.algoBannerLabel)}:</strong> ${escapeHtml(qInfo.algo)}</div>
+      `;
+    } else {
+      detailQuarterBanner.hidden = true;
+    }
+
     detailSessions.innerHTML = item.sessions
       .map(
         (s) => `
@@ -279,6 +341,16 @@
   // Events
   langButtons.forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  document.getElementById("open-rules-btn").addEventListener("click", () => {
+    rulesModal.hidden = false;
+  });
+  document.getElementById("close-rules-modal").addEventListener("click", () => {
+    rulesModal.hidden = true;
+  });
+  rulesModal.addEventListener("click", (e) => {
+    if (e.target === rulesModal) rulesModal.hidden = true;
   });
 
   document.getElementById("open-feedback-btn").addEventListener("click", () => openFeedbackModal());
